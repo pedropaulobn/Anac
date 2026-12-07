@@ -291,14 +291,14 @@
       "verificado_em": "2026-12-02T06:21:34+00:00"
     },
     "siros/voos": {
-      "bytes_zip": 11896981,
+      "bytes_zip": 11859534,
       "coletado_em": "2026-08-06T15:04:12+00:00",
-      "impressao": "6e04274768c42f8b211423989070ada928afb638085929313a6e7eb931f7925c",
-      "publicado_em": "12/6/2026 5:04 AM",
-      "sha256": "28e7747c915a12cdd1ea94bbda9e98dd7adffff84090e41f14ff4352bfa1ac1f",
+      "impressao": "4fc87a4607aa3bb3bb385736d0298cb79621583bf9c33e9480a443494600353e",
+      "publicado_em": "12/7/2026 5:04 AM",
+      "sha256": "1d29c19c1ac191094c5246924e7f980c7675a14674487f3b240107809daf40db",
       "situacao": "atualizado",
       "url": "https://siros.anac.gov.br/siros/registros/voos/voos.zip",
-      "verificado_em": "2026-12-06T17:33:37+00:00"
+      "verificado_em": "2026-12-07T22:17:43+00:00"
     },
     "tarifas/dom/2002": {
       "bytes_zip": 246169,
@@ -923,7 +923,7 @@
       "verificado_em": "2026-07-25T01:55:38+00:00"
     }
   },
-  "gerado_em": "2026-12-06T17:35:09+00:00",
+  "gerado_em": "2026-12-07T22:19:17+00:00",
   "pagina_microdados": {
     "atualizado": null,
     "inventario": {
@@ -937,6 +937,6 @@
       }
     },
     "publicado": "11/02/2020 11:29",
-    "verificado_em": "2026-12-06T17:33:39+00:00"
+    "verificado_em": "2026-12-07T22:17:45+00:00"
   }
 }
