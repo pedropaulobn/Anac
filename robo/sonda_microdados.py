@@ -1,61 +1,51 @@
 """Sonda de diagnostico da pagina de microdados (so leitura, nao baixa nada).
 
-Responde se a tabela de arquivos falta porque a pagina e montada por script
-(requests ve, Chromium ve) ou porque o gov.br filtra o IP do GitHub (os dois
-nao veem). Nao clica, nao resolve verificacao nenhuma.
+Mostra como os links da Basica/Combinada aparecem no html cru que o robo
+recebe e testa se o endereco do arquivo responde (pede so 4 bytes).
+Nao clica, nao resolve verificacao nenhuma.
 """
 import re
 
 import requests
-from playwright.sync_api import sync_playwright
 
 URL = ("https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/"
        "Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/"
        "envio-de-informacoes/microdados")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-RE_LINK = re.compile(r"(basica|combinada)\d{4}-?\d{2}\.zip", re.IGNORECASE)
-
-
-def _resumo(nome, html, extra=""):
-    links = RE_LINK.findall(html)
-    titulo = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
-    mod = re.search(r"Modificado em\s*([0-9/ :]+)", html)
-    meses = sorted(set(m.group(0).lower() for m in RE_LINK.finditer(html)))
-    print(f"[{nome}] {extra} tamanho={len(html)} links={len(links)} "
-          f"titulo={titulo.group(1).strip()[:80] if titulo else None!r} "
-          f"modificado={mod.group(1).strip() if mod else None}")
-    print(f"[{nome}] ultimos: {meses[-4:]}")
-    print(f"[{nome}] 'Basica' no texto: {html.count('Básica')} | "
-          f"'human visitor': {'human visitor' in html.lower()} | "
-          f"'Access Denied': {'access denied' in html.lower()}")
-    corpo = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S | re.I)
-    corpo = re.sub(r"<[^>]+>", " ", corpo)
-    corpo = re.sub(r"\s+", " ", corpo).strip()
-    print(f"[{nome}] trecho do texto: {corpo[:400]!r}")
+RE_URL = re.compile(r"https?:[^\s\"'<>]*?(basica|combinada)(\d{4})-?(\d{2})\.zip", re.IGNORECASE)
+RE_HREF_ROBO = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 
 
 def main():
-    try:
-        r = requests.get(URL, headers={"User-Agent": UA}, timeout=60)
-        cab = {k: v for k, v in r.headers.items()
-               if k.lower() in ("server", "content-type", "x-cache", "via", "cf-ray")}
-        _resumo("requests", r.text, f"status={r.status_code} final={r.url} cab={cab}")
-    except Exception as e:
-        print(f"[requests] erro: {e}")
+    r = requests.get(URL, headers={"User-Agent": UA}, timeout=60)
+    html = r.text
+    print(f"status={r.status_code} tamanho={len(html)}")
+    hrefs = [h for h in RE_HREF_ROBO.findall(html) if "basica" in h.lower()]
+    print(f"hrefs que o robo enxerga com 'basica': {len(hrefs)} | exemplo: {hrefs[:2]}")
+    for alvo in ("basica2026-10.zip", "combinada2026-10.zip"):
+        i = html.find(alvo)
+        print(f"contexto de {alvo}: {html[max(0, i - 300):i + 120]!r}" if i >= 0 else f"{alvo}: ausente")
+    print(f"contagem de 'Atualizado em': {html.count('Atualizado em')} | 'Modificado em': {html.count('Modificado em')}")
 
-    try:
-        with sync_playwright() as p:
-            nav = p.chromium.launch()
-            ctx = nav.new_context(user_agent=UA, locale="pt-BR")
-            page = ctx.new_page()
-            resp = page.goto(URL, wait_until="networkidle", timeout=90000)
-            page.wait_for_timeout(5000)
-            html = page.content()
-            _resumo("chromium", html, f"status={resp.status if resp else None} final={page.url}")
-            nav.close()
-    except Exception as e:
-        print(f"[chromium] erro: {e}")
+    achados = {}
+    for m in RE_URL.finditer(html.replace("\\/", "/")):
+        achados.setdefault(m.group(0), None)
+    print(f"urls de zip achadas por regex direta: {len(achados)}")
+    teste = [u for u in achados if "2026-10" in u or "202610" in u]
+    print(f"urls de 2026-10: {teste}")
+    for u in teste[:1]:
+        for suf in ("/@@download/file", "/@@display-file/file", ""):
+            try:
+                t = requests.get(u + suf, headers={"User-Agent": UA, "Range": "bytes=0-3"},
+                                 timeout=60, stream=True)
+                ini = t.raw.read(4)
+                print(f"  {suf or '(sem sufixo)'}: status={t.status_code} "
+                      f"tipo={t.headers.get('content-type')} faixa={t.headers.get('content-range')} "
+                      f"inicio={ini!r}")
+                t.close()
+            except Exception as e:
+                print(f"  {suf}: erro {e}")
 
 
 if __name__ == "__main__":
