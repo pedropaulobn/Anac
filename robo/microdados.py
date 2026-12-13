@@ -50,8 +50,11 @@ RE_PAGINA = re.compile(
     re.IGNORECASE,
 )
 RE_HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
-# Aceita as duas convencoes: basica2026-05.zip e basica202606.zip
-RE_ARQUIVO = re.compile(r"(basica|combinada)(\d{4})-?(\d{2})\.zip$", re.IGNORECASE)
+# Aceita as duas convencoes: basica2026-05.zip e basica202606.zip.
+# O gov.br passou a linkar o .zip como pagina (com /view ou /@@download/file
+# depois); o arquivo em si fica em <...>.zip/@@download/file.
+RE_ARQUIVO = re.compile(r"(basica|combinada)(\d{4})-?(\d{2})\.zip(?=/|$)", re.IGNORECASE)
+DOWNLOAD = "/@@download/file"
 
 
 # ------------------------------------------------------------- inventario
@@ -93,10 +96,15 @@ def _ler_uma(endereco: str, s, n: int):
         if not m:
             continue
         segmento, ano, mes = m.group(1).lower(), m.group(2), m.group(3)
+        url = url[: m.end()] + DOWNLOAD
         if segmento in inventario:
             inventario[segmento][f"{ano}{mes}"] = url
 
     if not any(inventario.values()):
+        amostra = [h for h in RE_HREF.findall(html)
+                   if "basica" in h.lower() or "combinada" in h.lower()][:5]
+        print(f"  hrefs com basica/combinada: {amostra or 'nenhum'} "
+              f"({len(html)} bytes de html)")
         pasta = comum.tmp() / "diagnostico"
         pasta.mkdir(parents=True, exist_ok=True)
         (pasta / f"microdados_pagina{n}.html").write_text(html, encoding="utf-8")
