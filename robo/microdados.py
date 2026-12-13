@@ -62,8 +62,24 @@ def ler_pagina(s=None) -> tuple[dict, dict[str, dict[str, str]]]:
     Uma unica requisicao serve ao porteiro e ao inventario.
     """
     s = s or comum.sessao()
-    conteudo = comum.baixar(PAGINA, s)
+    datas: dict = {}
+    inventario: dict[str, dict[str, str]] = {seg: {} for seg in SEGMENTOS}
+    # A tabela de meses ja apareceu em .../microdados e na propria pagina
+    # envio-de-informacoes; le as duas e junta o que achar.
+    for n, endereco in enumerate((PAGINA, BASE)):
+        d, inv = _ler_uma(endereco, s, n)
+        for k, v in d.items():
+            datas.setdefault(k, v)
+        for seg, refs in inv.items():
+            for ref, url in refs.items():
+                inventario.setdefault(seg, {}).setdefault(ref, url)
+    return datas, inventario
+
+
+def _ler_uma(endereco: str, s, n: int):
+    conteudo = comum.baixar(endereco, s)
     if conteudo is None:
+        print(f"  (sem resposta de {endereco})")
         return {}, {}
 
     html = conteudo.decode("utf-8", "replace")
@@ -72,7 +88,7 @@ def ler_pagina(s=None) -> tuple[dict, dict[str, dict[str, str]]]:
 
     inventario: dict[str, dict[str, str]] = {seg: {} for seg in SEGMENTOS}
     for href in RE_HREF.findall(html):
-        url = urljoin(PAGINA + "/", href.split("?")[0])
+        url = urljoin(endereco + "/", href.split("?")[0])
         m = RE_ARQUIVO.search(url)
         if not m:
             continue
@@ -80,6 +96,11 @@ def ler_pagina(s=None) -> tuple[dict, dict[str, dict[str, str]]]:
         if segmento in inventario:
             inventario[segmento][f"{ano}{mes}"] = url
 
+    if not any(inventario.values()):
+        pasta = comum.tmp() / "diagnostico"
+        pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / f"microdados_pagina{n}.html").write_text(html, encoding="utf-8")
+        print(f"  (sem links em {endereco}; html salvo em _tmp/diagnostico)")
     return datas, inventario
 
 
