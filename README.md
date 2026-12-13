@@ -8,10 +8,10 @@ pasta no Google Drive. Roda sozinho no GitHub Actions.
 
 | Fonte | Conteúdo | Pasta no Drive |
 |---|---|---|
-| Microdados básica | Movimentação mensal | `Fraport/Anac/Movimentacao` |
-| Microdados combinada | Movimentação mensal | `Fraport/Anac/Movimentacao` |
-| Tarifas DOM/INT | Tarifas aéreas mensais | `Fraport/Anac/Ticket` |
-| SIROS | Voos futuros (diário) | `Fraport/Anac/Siros` |
+| Microdados básica | Movimentação mensal | `Sync/05_Work/Fraport/Anac/Movimentacao` |
+| Microdados combinada | Movimentação mensal | `Sync/05_Work/Fraport/Anac/Movimentacao` |
+| Tarifas DOM/INT | Tarifas aéreas mensais | `Sync/05_Work/Fraport/Anac/Ticket` |
+| SIROS | Voos futuros (diário) | `Sync/05_Work/Fraport/Anac/Siros` |
 
 Microdados e tarifas **acumulam** (cada mês vira um arquivo). SIROS
 **substitui** (sempre o mais recente).
@@ -23,6 +23,8 @@ Nunca baixa o que já pegou. Cada fonte tem seu sinal de novidade:
 - **Microdados** — lê o inventário completo da página (um link por mês) e
   baixa só os meses ausentes. A data "Atualizado em" da página funciona
   como porteiro: se não mudou, não reconfere tamanhos.
+  Desde nov/2026 o gov.br responde ao robô com verificação humana; o log
+  avisa ("verificacao humana") e o mês novo precisa ser baixado à mão.
 - **Tarifas** — lê a tabela com a data de publicação de cada mês e baixa
   só o que é novo ou mudou de data.
 - **SIROS** — compara data e tamanho da listagem antes de baixar.
