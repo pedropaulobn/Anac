@@ -23,8 +23,9 @@ Nunca baixa o que já pegou. Cada fonte tem seu sinal de novidade:
 - **Microdados** — lê o inventário completo da página (um link por mês) e
   baixa só os meses ausentes. A data "Atualizado em" da página funciona
   como porteiro: se não mudou, não reconfere tamanhos.
-  Desde nov/2026 o gov.br responde ao robô com verificação humana; o log
-  avisa ("verificacao humana") e o mês novo precisa ser baixado à mão.
+  Desde 30/11/2026 o gov.br entrega a tabela de meses dentro de um bloco de
+  script (barras escritas como \u002F) e a data como "Modificado em";
+  o robô desfaz o escape antes de ler os links. Não há verificação humana.
 - **Tarifas** — lê a tabela com a data de publicação de cada mês e baixa
   só o que é novo ou mudou de data.
 - **SIROS** — compara data e tamanho da listagem antes de baixar.
