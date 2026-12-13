@@ -44,7 +44,7 @@ BOOTSTRAP_MESES = 12   # quantos meses pegar na primeira execucao
 COLETADO = {"novo", "atualizado", "republicado", "inalterado"}
 
 RE_PAGINA = re.compile(
-    r"(Publicado|Atualizado)\s+em\s*[:\-]?\s*"
+    r"(Publicado|Atualizado|Modificado)\s+em\s*[:\-]?\s*"
     r"(\d{1,2}/\d{1,2}/\d{4})"
     r"(?:\s*(?:as|às)?\s*(\d{1,2}[h:]\d{2}))?",
     re.IGNORECASE,
@@ -86,6 +86,9 @@ def _ler_uma(endereco: str, s, n: int):
         return {}, {}
 
     html = conteudo.decode("utf-8", "replace")
+    # Desde 30/11/2026 o gov.br entrega a tabela dentro de um bloco de script,
+    # com "/" escrito como / e aspas escapadas. Desfaz isso antes de ler.
+    html = html.replace("\\u002F", "/").replace('\\"', '"')
     texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
     datas = {rot.lower(): f"{d} {h}".strip() for rot, d, h in RE_PAGINA.findall(texto)}
 
@@ -107,9 +110,6 @@ def _ler_uma(endereco: str, s, n: int):
         print(f"  hrefs com basica/combinada: {amostra or 'nenhum'} "
               f"({len(html)} bytes de html; titulo: "
               f"{titulo.group(1).strip()[:80] if titulo else '?'})")
-        baixo = html.lower()
-        if "human visitor" in baixo or "captcha" in baixo:
-            print("  AVISO: o gov.br respondeu com verificacao humana (bloqueio de robos)")
         pasta = comum.tmp() / "diagnostico"
         pasta.mkdir(parents=True, exist_ok=True)
         (pasta / f"microdados_pagina{n}.html").write_text(html, encoding="utf-8")
@@ -230,7 +230,8 @@ def coletar(m: dict, forcar_varredura: bool = False,
     publicar: list[tuple[str, str, Path]] = []
 
     datas, inventario = ler_pagina(s)
-    atual = datas.get("atualizado")
+    # A pagina trocou "Atualizado em" por "Modificado em" em 30/11/2026.
+    atual = datas.get("atualizado") or datas.get("modificado")
     anterior = m.get("pagina_microdados", {}).get("atualizado")
     mudou = bool(atual) and atual != anterior
 
