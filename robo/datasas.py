@@ -82,8 +82,25 @@ def _assentar(page) -> None:
         pass
 
 
+BLOQUEIO = ("automatizados", "bloqueada")
+
+
+def _checar_bloqueio(page) -> None:
+    """Para com erro claro se a ANAC servir a pagina de bloqueio de robos."""
+    try:
+        texto = _simples(page.title() + " " + page.inner_text("body"))
+    except Exception:  # noqa: BLE001
+        return
+    if any(b in texto for b in BLOQUEIO):
+        raise RuntimeError("o DataSAS recusou o acesso automatizado (pagina de bloqueio da ANAC)")
+
+
 def _opcoes_ano(page) -> list[str]:
-    brutas = _el(page, "ano").locator("option").all_text_contents()
+    try:
+        ctrl = _el(page, "ano")
+    except RuntimeError:
+        return []  # o combo Ano pode so aparecer depois de escolher o Tema
+    brutas = ctrl.locator("option").all_text_contents()
     return [t.strip() for t in brutas if re.fullmatch(r"\d{4}", t.strip())]
 
 
@@ -105,7 +122,11 @@ def selecionar_tema(page, rotulo: str) -> list[str]:
         if agora and agora != antes:
             return list(agora)
         time.sleep(0.5)
-    return _opcoes_ano(page)
+    final = _opcoes_ano(page)
+    if not final:
+        _checar_bloqueio(page)
+        _el(page, "ano")  # sem combo Ano: erro explicito, com diagnostico no chamador
+    return final
 
 
 # ----------------------------------------------------------------- tabela
@@ -207,6 +228,7 @@ def explorar() -> None:
         page.set_default_timeout(TIMEOUT_PADRAO)
         page.goto(URL, wait_until="domcontentloaded")
         _assentar(page)
+        _diagnostico(page, "exploracao_inicio")
 
         print(f"\ntitulo: {page.title()}\n--- temas ---")
         for r in _el(page, "tema").locator("option").all_text_contents():
@@ -281,6 +303,7 @@ def coletar(m: dict, completo: bool = False) -> list[tuple[str, str, Path]]:
         try:
             page.goto(URL, wait_until="domcontentloaded")
             _assentar(page)
+            _checar_bloqueio(page)
             temas = _temas_tarifa(page)
 
             for rotulo, marca in temas:
@@ -372,6 +395,9 @@ def coletar(m: dict, completo: bool = False) -> list[tuple[str, str, Path]]:
 
                     page.goto(URL, wait_until="domcontentloaded")
                     _assentar(page)
+        except Exception:
+            _diagnostico(page, "falha_geral")
+            raise
         finally:
             nav.close()
 
