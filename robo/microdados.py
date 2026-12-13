@@ -87,7 +87,7 @@ def _ler_uma(endereco: str, s, n: int):
 
     html = conteudo.decode("utf-8", "replace")
     # Desde 30/11/2026 o gov.br entrega a tabela dentro de um bloco de script,
-    # com "/" escrito como / e aspas escapadas. Desfaz isso antes de ler.
+    # com "/" escrito como \u002F e aspas escapadas. Desfaz isso antes de ler.
     html = html.replace("\\u002F", "/").replace('\\"', '"')
     texto = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
     datas = {rot.lower(): f"{d} {h}".strip() for rot, d, h in RE_PAGINA.findall(texto)}
