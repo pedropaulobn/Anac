@@ -103,8 +103,13 @@ def _ler_uma(endereco: str, s, n: int):
     if not any(inventario.values()):
         amostra = [h for h in RE_HREF.findall(html)
                    if "basica" in h.lower() or "combinada" in h.lower()][:5]
+        titulo = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
         print(f"  hrefs com basica/combinada: {amostra or 'nenhum'} "
-              f"({len(html)} bytes de html)")
+              f"({len(html)} bytes de html; titulo: "
+              f"{titulo.group(1).strip()[:80] if titulo else '?'})")
+        baixo = html.lower()
+        if "human visitor" in baixo or "captcha" in baixo:
+            print("  AVISO: o gov.br respondeu com verificacao humana (bloqueio de robos)")
         pasta = comum.tmp() / "diagnostico"
         pasta.mkdir(parents=True, exist_ok=True)
         (pasta / f"microdados_pagina{n}.html").write_text(html, encoding="utf-8")
