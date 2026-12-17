@@ -1,14 +1,14 @@
 # Estado da coleta
 
-Última execução do robô: **16/12/2026 19:15 UTC**
+Última execução do robô: **17/12/2026 15:32 UTC**
 
 | Fonte | Último período | Publicado no site | Coletado em | Tamanho | Situação |
 |---|---|---|---|---|---|
 | Movimentação — básica | **2026-10** | ver nota ¹ | 14/12/2026 00:19 | 8.7 MB | novo |
 | Movimentação — combinada | **2026-10** | ver nota ¹ | 14/12/2026 00:21 | 7.4 MB | novo |
-| Tarifas — domésticas | **2026-10** | 19/11/2026 09:50:30 | 16/12/2026 19:13 | 57.6 MB | inalterado |
+| Tarifas — domésticas | **2026-10** | 19/11/2026 09:50:30 | 17/12/2026 15:30 | 57.6 MB | inalterado |
 | Tarifas — internacionais | **2025-12** | 10/03/2026 11:59:22 | 25/07/2026 01:55 | 3.3 MB | novo |
-| SIROS — voos futuros | (diário) | 12/16/2026 5:05 AM | 16/12/2026 19:13 | 11.4 MB | atualizado |
+| SIROS — voos futuros | (diário) | 12/17/2026 5:05 AM | 17/12/2026 15:30 | 11.3 MB | atualizado |
 
 ## Cobertura dos microdados
 
