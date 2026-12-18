@@ -309,14 +309,14 @@
       "verificado_em": "2026-12-02T06:21:34+00:00"
     },
     "siros/voos": {
-      "bytes_zip": 11876276,
+      "bytes_zip": 11839807,
       "coletado_em": "2026-08-06T15:04:12+00:00",
-      "impressao": "92a38362e250019d07d7b5e992b60da78c7f04836bd01d6ed11cbf893cc7447f",
-      "publicado_em": "12/17/2026 5:05 AM",
-      "sha256": "4d3ca36c11d2dff85801fac032f181cd34f1de1628e99d0436fe971d96267d70",
+      "impressao": "31cc0a8227ae8a4f2e25a01f9ffff261470dbf1ce31fb6a93ac0be99c8c20333",
+      "publicado_em": "12/18/2026 5:04 AM",
+      "sha256": "52b39dc23da5b63772763e9595286ea976fdb72c4c0d28a2c7e8c15cf0dd4ff0",
       "situacao": "atualizado",
       "url": "https://siros.anac.gov.br/siros/registros/voos/voos.zip",
-      "verificado_em": "2026-12-17T15:30:09+00:00"
+      "verificado_em": "2026-12-18T15:30:06+00:00"
     },
     "tarifas/dom/2002": {
       "bytes_zip": 246169,
@@ -895,9 +895,9 @@
       "verificado_em": "2026-07-28T11:29:37+00:00"
     },
     "tarifas/dom/2026": {
-      "bytes_zip": 60442033,
+      "bytes_zip": 40822532,
       "coletado_em": "2026-08-06T15:07:11+00:00",
-      "impressao": "7eb21ce1fb1fbfedbf58fd1d3487810267e47b82f60efd26dc10926da16a6b2b",
+      "impressao": "e6c5975255ad79b6b303d9ab30d3447993d30dcf15688c8bbb35029acc2c96c5",
       "meses": {
         "01": "20/03/2026 10:42:46",
         "02": "20/03/2026 10:43:31",
@@ -908,13 +908,14 @@
         "07": "20/08/2026 10:11:07",
         "08": "22/09/2026 10:15:49",
         "09": "21/10/2026 12:44:51",
-        "10": "19/11/2026 09:50:30"
+        "10": "19/11/2026 09:50:30",
+        "11": "18/12/2026 10:42:45"
       },
       "publicado_em": "28/04/2026 10:32:02",
-      "sha256": "176991847401f16a2886b870e7663ec4274071cd03722ca080bc95db30401f0b",
-      "situacao": "inalterado",
+      "sha256": "9e162050511307700cc659d390b3bfb34873470d5aff413c20799ea9d0a3597d",
+      "situacao": "atualizado",
       "url": "https://sas.anac.gov.br/sas/downloads/view/frmDownload.aspx",
-      "verificado_em": "2026-12-17T15:30:22+00:00"
+      "verificado_em": "2026-12-18T15:33:11+00:00"
     },
     "tarifas/int/2025": {
       "bytes_zip": 3493301,
@@ -941,7 +942,7 @@
       "verificado_em": "2026-07-25T01:55:38+00:00"
     }
   },
-  "gerado_em": "2026-12-17T15:32:03+00:00",
+  "gerado_em": "2026-12-18T15:36:31+00:00",
   "pagina_microdados": {
     "atualizado": "30/11/2026 09:19",
     "inventario": {
@@ -955,6 +956,6 @@
       }
     },
     "publicado": "11/02/2020 11:29",
-    "verificado_em": "2026-12-17T15:30:12+00:00"
+    "verificado_em": "2026-12-18T15:30:09+00:00"
   }
 }
