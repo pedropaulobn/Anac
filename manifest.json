@@ -309,14 +309,14 @@
       "verificado_em": "2026-12-02T06:21:34+00:00"
     },
     "siros/voos": {
-      "bytes_zip": 11864883,
+      "bytes_zip": 11832181,
       "coletado_em": "2026-08-06T15:04:12+00:00",
-      "impressao": "0f13213df14bcf06cc20ca2e2388dce351839cd6cde5ecf619c30ded1007c2e6",
-      "publicado_em": "12/19/2026 5:04 AM",
-      "sha256": "f1b292ba4cabda314c7c90a466b106c21c1d520bd246aca34997deeee6ac7240",
+      "impressao": "dc7412650e21bfd608dff26fad64e073b34452ea17900bace3f9c6c3eb9bad2d",
+      "publicado_em": "12/20/2026 5:04 AM",
+      "sha256": "4d0ab258e6a0b255ba19a0f1415493874441d1d0ff8c4021e6e2f01a25622a42",
       "situacao": "atualizado",
       "url": "https://siros.anac.gov.br/siros/registros/voos/voos.zip",
-      "verificado_em": "2026-12-19T14:49:10+00:00"
+      "verificado_em": "2026-12-20T14:58:18+00:00"
     },
     "tarifas/dom/2002": {
       "bytes_zip": 246169,
@@ -915,7 +915,7 @@
       "sha256": "9e162050511307700cc659d390b3bfb34873470d5aff413c20799ea9d0a3597d",
       "situacao": "inalterado",
       "url": "https://sas.anac.gov.br/sas/downloads/view/frmDownload.aspx",
-      "verificado_em": "2026-12-19T14:49:19+00:00"
+      "verificado_em": "2026-12-20T14:58:28+00:00"
     },
     "tarifas/int/2025": {
       "bytes_zip": 3493301,
@@ -942,7 +942,7 @@
       "verificado_em": "2026-07-25T01:55:38+00:00"
     }
   },
-  "gerado_em": "2026-12-19T14:50:40+00:00",
+  "gerado_em": "2026-12-20T15:00:07+00:00",
   "pagina_microdados": {
     "atualizado": "30/11/2026 09:19",
     "inventario": {
@@ -956,6 +956,6 @@
       }
     },
     "publicado": "11/02/2020 11:29",
-    "verificado_em": "2026-12-19T14:49:12+00:00"
+    "verificado_em": "2026-12-20T14:58:21+00:00"
   }
 }
