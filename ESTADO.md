@@ -1,6 +1,6 @@
 # Estado da coleta
 
-Última execução do robô: **20/12/2026 15:00 UTC**
+Última execução do robô: **21/12/2026 18:28 UTC**
 
 | Fonte | Último período | Publicado no site | Coletado em | Tamanho | Situação |
 |---|---|---|---|---|---|
