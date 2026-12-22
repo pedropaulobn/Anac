@@ -55,13 +55,13 @@
       "verificado_em": "2026-07-25T10:22:38+00:00"
     },
     "basica/202601": {
-      "bytes_zip": 9478116,
+      "bytes_zip": 9477015,
       "coletado_em": "2026-07-24T17:53:00+00:00",
-      "impressao": "d9582353a2a53b4872120130d0c6d3b5fa2ea52a7b461882fcde1b7574410e7f",
-      "sha256": "4e81f59369166243b31858f834f61f0b82c9af59dae761b99c594623ba5c05ab",
+      "impressao": "8eddefa49778dd7218f79a41276914e79820c4a57a8b4b3a229ae598918affed",
+      "sha256": "04e1477a23aa096173439292623cbef32289a13f5519c2a7af517f2b86a2038d",
       "situacao": "republicado",
       "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/basica/2026/basica2026-01.zip/@@download/file",
-      "verificado_em": "2026-12-14T00:20:04+00:00"
+      "verificado_em": "2026-12-22T16:20:27+00:00"
     },
     "basica/202602": {
       "bytes_zip": 8215611,
@@ -136,13 +136,22 @@
       "verificado_em": "2026-12-14T00:21:17+00:00"
     },
     "basica/202610": {
-      "bytes_zip": 9086417,
+      "bytes_zip": 9096256,
       "coletado_em": "2026-12-14T00:19:47+00:00",
-      "impressao": "039c9f5b5abcc4feb2235c85f87899e94a928ef60083238419deaa3cea4452fe",
-      "sha256": "67986b9ec0c167aa1a92d3465a98f24d3da19cbd519fad452bcf01c9d8934511",
-      "situacao": "novo",
+      "impressao": "d829be4cddb2c65d54b35163ff925604f1092c520ffbfe94f97e61b56230ebb5",
+      "sha256": "24a563cbb686cc88eee30b6a93e4b61895e542b4e85bc48453967a76af223a17",
+      "situacao": "republicado",
       "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/basica/2026/basica2026-10.zip/@@download/file",
-      "verificado_em": "2026-12-14T00:19:47+00:00"
+      "verificado_em": "2026-12-22T16:20:36+00:00"
+    },
+    "basica/202611": {
+      "bytes_zip": 8869972,
+      "coletado_em": "2026-12-22T16:19:43+00:00",
+      "impressao": "10a6197dc234132359a8bae0f3c1a2556f18ac822bfc3b5f7a15222ba6ec1516",
+      "sha256": "cb843ef47328eb2a10982090494417b9d6c1a15af3a85573da366ef989a392a8",
+      "situacao": "novo",
+      "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/basica/2026/basica2026-11.zip/@@download/file",
+      "verificado_em": "2026-12-22T16:19:43+00:00"
     },
     "combinada/202507": {
       "bytes_zip": 7797566,
@@ -199,13 +208,13 @@
       "verificado_em": "2026-07-25T10:25:01+00:00"
     },
     "combinada/202601": {
-      "bytes_zip": 7488666,
+      "bytes_zip": 7500371,
       "coletado_em": "2026-07-24T17:53:09+00:00",
-      "impressao": "f89b3b1d58b577d5b91894da43cb2f281faf471e18a5943f9383ef698aaa86b8",
-      "sha256": "bec092135e235f0a33aaf6188993b0c862d37261dc91a207b4c6d614ae9f8e51",
+      "impressao": "765de83d92cfcd11c2edf1eece1d814affd79d894a9633a12c534540bce2581a",
+      "sha256": "5f75eaa9617b59f5ef14ec06d9e38a17ac3ed0455c99843f7fcd28b831f65f81",
       "situacao": "republicado",
       "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/combinada/2026/combinada2026-01.zip/@@download/file",
-      "verificado_em": "2026-12-14T00:21:43+00:00"
+      "verificado_em": "2026-12-22T16:21:00+00:00"
     },
     "combinada/202602": {
       "bytes_zip": 6507478,
@@ -280,13 +289,22 @@
       "verificado_em": "2026-12-14T00:22:45+00:00"
     },
     "combinada/202610": {
-      "bytes_zip": 7737953,
+      "bytes_zip": 7744082,
       "coletado_em": "2026-12-14T00:21:25+00:00",
-      "impressao": "d93c9bc2ad61adf05fe8b2656f52d8a4a851549cace50b955ca4cd3b167ecca6",
-      "sha256": "b080fbe9fd1569a9de59175c60622563171ae434fb828b9c98e785e0d0e2d73a",
-      "situacao": "novo",
+      "impressao": "282ca82abf1a44cf4e2a38581d9bd59e64bb5cad6ea78d223e15d57f86c0b8f2",
+      "sha256": "18613dfb731fe004bf9f6f0f05211d9f33059bd390baaa1366213b2f59025f96",
+      "situacao": "republicado",
       "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/combinada/2026/combinada2026-10.zip/@@download/file",
-      "verificado_em": "2026-12-14T00:21:25+00:00"
+      "verificado_em": "2026-12-22T16:21:09+00:00"
+    },
+    "combinada/202611": {
+      "bytes_zip": 6989354,
+      "coletado_em": "2026-12-22T16:20:44+00:00",
+      "impressao": "a3b837367d765690783d33d39e0f4e25c50c8aeb6b7482a685cabea98b46fe3d",
+      "sha256": "0b7b7d83c36522ce05485dff7989262b19ac6cab6bd20bafe8e1bc7b212df72a",
+      "situacao": "novo",
+      "url": "https://www.gov.br/anac/pt-br/assuntos/regulados/empresas-aereas/Instrucoes-para-a-elaboracao-e-apresentacao-das-demonstracoes-contabeis/envio-de-informacoes/combinada/2026/combinada2026-11.zip/@@download/file",
+      "verificado_em": "2026-12-22T16:20:44+00:00"
     },
     "siros/mensal/2026-09": {
       "coletado_em": "2026-09-09T22:58:50+00:00",
@@ -309,14 +327,14 @@
       "verificado_em": "2026-12-02T06:21:34+00:00"
     },
     "siros/voos": {
-      "bytes_zip": 11832181,
+      "bytes_zip": 11767756,
       "coletado_em": "2026-08-06T15:04:12+00:00",
-      "impressao": "dc7412650e21bfd608dff26fad64e073b34452ea17900bace3f9c6c3eb9bad2d",
-      "publicado_em": "12/20/2026 5:04 AM",
-      "sha256": "4d0ab258e6a0b255ba19a0f1415493874441d1d0ff8c4021e6e2f01a25622a42",
+      "impressao": "7dfbec50bd7a607abe9d0c1638fc2670978d6ff660af7c69eec32e3e5eb25fb9",
+      "publicado_em": "12/22/2026 5:04 AM",
+      "sha256": "dd8ed78767fcbbf3a38b92f86e5379358f6d3e387478a2dcd19e0eb7f5ec9977",
       "situacao": "atualizado",
       "url": "https://siros.anac.gov.br/siros/registros/voos/voos.zip",
-      "verificado_em": "2026-12-20T14:58:18+00:00"
+      "verificado_em": "2026-12-22T16:19:31+00:00"
     },
     "tarifas/dom/2002": {
       "bytes_zip": 246169,
@@ -915,7 +933,7 @@
       "sha256": "9e162050511307700cc659d390b3bfb34873470d5aff413c20799ea9d0a3597d",
       "situacao": "inalterado",
       "url": "https://sas.anac.gov.br/sas/downloads/view/frmDownload.aspx",
-      "verificado_em": "2026-12-20T14:58:28+00:00"
+      "verificado_em": "2026-12-22T16:21:18+00:00"
     },
     "tarifas/int/2025": {
       "bytes_zip": 3493301,
@@ -942,20 +960,20 @@
       "verificado_em": "2026-07-25T01:55:38+00:00"
     }
   },
-  "gerado_em": "2026-12-21T18:28:13+00:00",
+  "gerado_em": "2026-12-22T16:24:22+00:00",
   "pagina_microdados": {
-    "atualizado": "30/11/2026 09:19",
+    "atualizado": "22/12/2026 10:42",
     "inventario": {
       "basica": {
-        "total": 322,
-        "ultimo": "202610"
+        "total": 323,
+        "ultimo": "202611"
       },
       "combinada": {
-        "total": 322,
-        "ultimo": "202610"
+        "total": 323,
+        "ultimo": "202611"
       }
     },
     "publicado": "11/02/2020 11:29",
-    "verificado_em": "2026-12-20T14:58:21+00:00"
+    "verificado_em": "2026-12-22T16:19:34+00:00"
   }
 }

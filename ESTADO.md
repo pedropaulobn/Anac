@@ -1,25 +1,25 @@
 # Estado da coleta
 
-Última execução do robô: **21/12/2026 18:28 UTC**
+Última execução do robô: **22/12/2026 16:24 UTC**
 
 | Fonte | Último período | Publicado no site | Coletado em | Tamanho | Situação |
 |---|---|---|---|---|---|
-| Movimentação — básica | **2026-10** | ver nota ¹ | 14/12/2026 00:19 | 8.7 MB | novo |
-| Movimentação — combinada | **2026-10** | ver nota ¹ | 14/12/2026 00:21 | 7.4 MB | novo |
-| Tarifas — domésticas | **2026-11** | 18/12/2026 10:42:45 | 20/12/2026 14:58 | 38.9 MB | inalterado |
+| Movimentação — básica | **2026-11** | ver nota ¹ | 22/12/2026 16:19 | 8.5 MB | novo |
+| Movimentação — combinada | **2026-11** | ver nota ¹ | 22/12/2026 16:20 | 6.7 MB | novo |
+| Tarifas — domésticas | **2026-11** | 18/12/2026 10:42:45 | 22/12/2026 16:21 | 38.9 MB | inalterado |
 | Tarifas — internacionais | **2025-12** | 10/03/2026 11:59:22 | 25/07/2026 01:55 | 3.3 MB | novo |
-| SIROS — voos futuros | (diário) | 12/20/2026 5:04 AM | 20/12/2026 14:58 | 11.3 MB | atualizado |
+| SIROS — voos futuros | (diário) | 12/22/2026 5:04 AM | 22/12/2026 16:19 | 11.2 MB | atualizado |
 
 ## Cobertura dos microdados
 
 | Segmento | Último no site (coletados de disponíveis) |
 |---|---|
-| básica | 202610 (16 de 322) |
-| combinada | 202610 (16 de 322) |
+| básica | 202611 (17 de 323) |
+| combinada | 202611 (17 de 323) |
 
 Se o número coletado for menor que o total do site, rode `--backfill`.
 
-¹ O servidor dos microdados não informa data por arquivo — só a página inteira, que consta como **atualizada em 30/11/2026 09:19** (publicada em 11/02/2020 11:29). A detecção de republicação usa o tamanho em bytes de cada arquivo.
+¹ O servidor dos microdados não informa data por arquivo — só a página inteira, que consta como **atualizada em 22/12/2026 10:42** (publicada em 11/02/2020 11:29). A detecção de republicação usa o tamanho em bytes de cada arquivo.
 
 ## Republicados na última execução
 
@@ -35,6 +35,7 @@ Se o dado já foi consumido, vale reprocessar:
 - `basica/202607`
 - `basica/202608`
 - `basica/202609`
+- `basica/202610`
 - `combinada/202601`
 - `combinada/202602`
 - `combinada/202603`
@@ -44,10 +45,11 @@ Se o dado já foi consumido, vale reprocessar:
 - `combinada/202607`
 - `combinada/202608`
 - `combinada/202609`
+- `combinada/202610`
 
 ---
 
-Períodos rastreados: **63**
+Períodos rastreados: **65**
 
 Os CSV/TXT extraídos vão para a pasta do Google Drive. Detalhe técnico
 completo (hash, tamanho, datas por mês) está em `manifest.json`.
