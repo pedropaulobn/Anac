@@ -1,14 +1,14 @@
 # Estado da coleta
 
-Última execução do robô: **31/12/2026 16:56 UTC**
+Última execução do robô: **01/01/2027 17:02 UTC**
 
 | Fonte | Último período | Publicado no site | Coletado em | Tamanho | Situação |
 |---|---|---|---|---|---|
 | Movimentação — básica | **2026-11** | ver nota ¹ | 22/12/2026 16:19 | 8.5 MB | novo |
 | Movimentação — combinada | **2026-11** | ver nota ¹ | 22/12/2026 16:20 | 6.7 MB | novo |
-| Tarifas — domésticas | **2026-11** | 18/12/2026 10:42:45 | 31/12/2026 16:54 | 38.9 MB | inalterado |
+| Tarifas — domésticas | **2026-11** | 18/12/2026 10:42:45 | 01/01/2027 17:00 | 38.9 MB | inalterado |
 | Tarifas — internacionais | **2025-12** | 10/03/2026 11:59:22 | 25/07/2026 01:55 | 3.3 MB | novo |
-| SIROS — voos futuros | (diário) | 12/31/2026 5:04 AM | 31/12/2026 16:54 | 11.4 MB | atualizado |
+| SIROS — voos futuros | (diário) | 1/1/2027 5:04 AM | 01/01/2027 17:00 | 11.3 MB | atualizado |
 
 ## Cobertura dos microdados
 
@@ -49,7 +49,7 @@ Se o dado já foi consumido, vale reprocessar:
 
 ---
 
-Períodos rastreados: **65**
+Períodos rastreados: **66**
 
 Os CSV/TXT extraídos vão para a pasta do Google Drive. Detalhe técnico
 completo (hash, tamanho, datas por mês) está em `manifest.json`.
